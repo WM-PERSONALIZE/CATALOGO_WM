@@ -649,3 +649,34 @@ select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(215,25,32
     .produtos-grid { gap: 8px; }
     .produto-nome { font-size: .82rem; }
 }
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- PERSONALIZAÇÃO DO RODAPÉ ----------
+   Para atualizar o tema no futuro, altere somente as cores abaixo.
+   Esta seção pode permanecer no final do arquivo CSS.
+-------------------------------------------------- */
+:root {
+    --rodape-fundo: #d71920;
+    --rodape-texto: #fff;
+    --rodape-texto-suave: #fff0f1;
+    --rodape-texto-final: #ffe0e2;
+    --rodape-icone-localizacao: #b9dcff;
+}
+
+.rodape { background: var(--rodape-fundo); color: var(--rodape-texto); }
+.rodape-coluna > p,
+.rodape-coluna > a,
+.rodape-coluna > span { color: var(--rodape-texto-suave); }
+.rodape-coluna > a:hover { color: var(--rodape-texto); }
+.rodape-coluna h3 { color: var(--rodape-texto); }
+.rodape-final { border-top-color: rgba(255,255,255,.28); color: var(--rodape-texto-final); }
+.icone-cor-localizacao { color: var(--rodape-icone-localizacao); }
