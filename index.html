@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WM Personalize | Catálogo</title>
+    <meta name="description" content="Confira os produtos personalizados da WM Personalize. Impressão 3D, gravação a laser, MDF, acrílicos e muito mais.">
+
+    <link rel="icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/icones.js" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- TOPO: logo + foto da loja desfocada + contatos -->
+    <header class="catalogo-topo">
+        <div class="container topo-conteudo">
+
+            <a href="index.html" class="logo">
+                <img src="img/logo.png" alt="WM Personalize">
+            </a>
+
+            <div class="contatos-sociais">
+                <a id="social-whatsapp" class="social whatsapp" href="#"
+                   target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <span class="icone-marca" data-icone="whatsapp"></span>
+                </a>
+                <a id="social-instagram" class="social instagram" href="#"
+                   target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <span class="icone-marca" data-icone="instagram"></span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- CATEGORIAS -->
+    <nav class="categorias-catalogo" aria-label="Categorias">
+        <div class="container">
+            <span class="marca-barra">WM Personalize</span>
+            <div id="categorias" class="categorias-scroll">
+                <button type="button" class="categoria-filtro ativo" data-categoria="todas">Todas</button>
+                <span class="carregando-categorias">Carregando...</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PRODUTOS -->
+    <main class="container catalogo" id="catalogo">
+        <div class="resultado-info">
+            <h2>Produtos</h2>
+            <span id="contador-produtos">Carregando produtos...</span>
+        </div>
+
+        <div id="produtos" class="produtos-grid">
+            <div class="mensagem-carregamento">Carregando catálogo...</div>
+        </div>
+
+        <div id="mensagem-vazia" class="mensagem-vazia" hidden>
+            <span>⌕</span>
+            <h3>Nenhum produto encontrado</h3>
+            <p>Não encontramos produtos nesta categoria.</p>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-coluna">
+                <img src="img/logo.png" alt="WM Personalize" class="rodape-logo">
+                <p>Tudo o que você precisa, em um só lugar.</p>
+            </div>
+
+            <!--
+            Navegação temporariamente desativada enquanto as demais páginas são desenvolvidas.
+            Para reativá-la, remova apenas estes comentários.
+            <div class="rodape-coluna">
+                <h3>Navegação</h3>
+                <a href="https://wm-personalize.github.io/CATALOGO-WM/index.html">Início</a>
+                <a href="index.html">Catálogo</a>
+                <a href="https://wm-personalize.github.io/CATALOGO-WM/grafica.html">Gráfica</a>
+                <a href="https://wm-personalize.github.io/CATALOGO-WM/sobre.html">Sobre a loja</a>
+                <a href="https://wm-personalize.github.io/CATALOGO-WM/contato.html">Contato</a>
+            </div>
+            -->
+
+            <div class="rodape-coluna">
+                <h3>Fale conosco</h3>
+                <a id="rodape-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="link-com-icone">
+                    <span class="icone-marca icone-cor-whatsapp" data-icone="whatsapp"></span>
+                    WhatsApp
+                </a>
+                <a id="rodape-instagram" href="#" target="_blank" rel="noopener noreferrer" class="link-com-icone">
+                    <span class="icone-marca icone-cor-instagram" data-icone="instagram"></span>
+                    Instagram
+                </a>
+                <a href="https://www.google.com/maps/place/WM+Personalize/@-13.9379151,-46.4813263,50m/data=!3m1!1e3!4m6!3m5!1s0x934e61761ad8f939:0xee120d2cd0a85ad2!8m2!3d-13.9378558!4d-46.4811891!16s%2Fg%2F11pkm9n33_?entry=ttu&amp;g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D"
+                   target="_blank" rel="noopener noreferrer" class="link-com-icone" aria-label="Ver localização no mapa">
+                    <span class="icone-marca icone-cor-localizacao" data-icone="localizacao"></span>
+                    Guarani de Goiás - GO
+                </a>
+            </div>
+
+        </div>
+
+        <div class="rodape-final">
+            <div class="container">
+                <p>© <span id="ano-atual"></span> WM Personalize. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Aparece depois que os atalhos do topo saem da tela. -->
+    <a id="whatsapp-flutuante" class="whatsapp-flutuante" href="#"
+       target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp">
+        <span class="icone-marca" data-icone="whatsapp"></span>
+    </a>
+
+    <!-- MODAL DO PRODUTO -->
+    <div id="modal-produto" class="modal-produto" aria-hidden="true">
+        <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+
+            <button type="button" class="modal-fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+
+            <div class="modal-imagem-container">
+                <img id="modal-imagem" src="" alt="">
+            </div>
+
+            <div class="modal-informacoes">
+                <span id="modal-categoria" class="modal-produto-categoria"></span>
+                <h2 id="modal-nome"></h2>
+                <p id="modal-descricao" class="modal-produto-descricao"></p>
+
+                <a id="modal-whatsapp" class="botao botao-whatsapp" href="#"
+                   target="_blank" rel="noopener noreferrer">
+                    <span class="icone-marca" data-icone="whatsapp"></span>
+                    Tenho interesse
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

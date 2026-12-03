@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administração | WM Personalize</title>
+    <link rel="icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/admin.js" defer></script>
+</head>
+
+<body class="admin-body">
+
+    <header class="admin-topo">
+        <div class="container">
+            <a href="index.html">
+                <img src="img/logo.png" alt="WM Personalize">
+            </a>
+            <span>PAINEL ADMINISTRATIVO</span>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <!-- ACESSO -->
+
+        <section id="tela-login" class="login-container">
+            <div class="login-card">
+                <h1>Área administrativa</h1>
+                <p>Digite sua senha para continuar.</p>
+
+                <form id="form-login">
+                    <input type="password" id="senha-admin"
+                           placeholder="Sua senha" required
+                           autocomplete="current-password">
+
+                    <button type="submit" class="botao-principal">
+                        Entrar
+                    </button>
+                </form>
+
+                <p id="erro-login" class="erro-mensagem"></p>
+                <a href="index.html" class="voltar-link">Voltar ao catálogo</a>
+            </div>
+        </section>
+
+        <!-- PAINEL -->
+
+        <section id="painel-admin" hidden>
+
+            <div class="admin-cabecalho">
+                <div>
+                    <h1>Gerenciar catálogo</h1>
+                    <p>Gerencie os produtos e categorias da loja.</p>
+                </div>
+
+                <button id="botao-sair" class="botao-secundario">
+                    Sair
+                </button>
+            </div>
+
+            <div class="admin-resumo">
+                <div class="resumo-card">
+                    <span>Produtos cadastrados</span>
+                    <strong id="total-produtos">0</strong>
+                </div>
+
+                <div class="resumo-card">
+                    <span>Categorias</span>
+                    <strong id="total-categorias">0</strong>
+                </div>
+
+                <div class="resumo-card">
+                    <span>Destaque</span>
+                    <strong id="total-destaques">0</strong>
+                </div>
+            </div>
+
+            <!-- PRODUTOS -->
+
+            <section class="admin-secao">
+
+                <div class="admin-secao-titulo">
+                    <div>
+                        <h2>Produtos</h2>
+                        <p>Adicione ou gerencie seus produtos.</p>
+                    </div>
+
+                    <button id="novo-produto" class="botao-principal">
+                        + Novo produto
+                    </button>
+                </div>
+
+                <div id="formulario-produto" class="formulario-admin" hidden>
+
+                    <h3 id="titulo-form-produto">Adicionar produto</h3>
+
+                    <form id="form-produto">
+
+                        <input type="hidden" id="produto-id">
+
+                        <label for="nome-produto">Nome do produto</label>
+                        <input id="nome-produto" type="text" required
+                               placeholder="Ex.: Chaveiro personalizado">
+
+                        <label for="categoria-produto">Categoria</label>
+                        <select id="categoria-produto" required>
+                            <option value="">Selecione uma categoria</option>
+                        </select>
+
+                        <label for="descricao-produto">Descrição</label>
+                        <textarea id="descricao-produto" rows="4"
+                                  placeholder="Descreva o produto..."></textarea>
+
+                        <label>Imagem do produto</label>
+
+                        <div id="area-upload" class="area-upload" tabindex="0">
+                            <input type="file" id="imagem-produto"
+                                   accept="image/*" hidden>
+
+                            <img id="preview-imagem" alt="Prévia da imagem" hidden>
+
+                            <div id="texto-upload">
+                                <span>+</span>
+                                <strong>Arraste uma imagem aqui</strong>
+                                <p>ou clique para selecionar</p>
+                                <small>Você também pode colar uma imagem com Ctrl + V.</small>
+                            </div>
+                        </div>
+
+                        <label class="checkbox-admin">
+                            <input type="checkbox" id="produto-destaque">
+                            Marcar como produto em destaque
+                        </label>
+
+                        <div class="botoes-formulario">
+                            <button type="submit" class="botao-principal">
+                                Salvar produto
+                            </button>
+
+                            <button type="button" id="cancelar-produto"
+                                    class="botao-secundario">
+                                Cancelar
+                            </button>
+                        </div>
+
+                        <p id="mensagem-produto" class="mensagem-admin"></p>
+
+                    </form>
+                </div>
+
+                <div id="lista-admin-produtos" class="lista-admin-produtos">
+                    Carregando produtos...
+                </div>
+
+            </section>
+
+            <!-- CATEGORIAS -->
+
+            <section class="admin-secao">
+
+                <div class="admin-secao-titulo">
+                    <div>
+                        <h2>Categorias</h2>
+                        <p>Organize as categorias do catálogo.</p>
+                    </div>
+                </div>
+
+                <form id="form-categoria" class="form-categoria">
+                    <input id="nova-categoria" type="text"
+                           placeholder="Nome da nova categoria" required>
+                    <button type="submit" class="botao-principal">
+                        Adicionar
+                    </button>
+                </form>
+
+                <div id="lista-admin-categorias" class="lista-categorias-admin">
+                    Carregando categorias...
+                </div>
+
+                <p id="mensagem-categoria" class="mensagem-admin"></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="admin-rodape">
+        WM Personalize · Painel administrativo
+    </footer>
+
+</body>
+</html>
